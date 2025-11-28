@@ -1,0 +1,18 @@
+URL - https://d2m6cpgd98jemp.cloudfront.net/oauth2/idpresponse
+
+Instance - ssh -i "reinvent-demo.pem" ubuntu@10.0.157.162
+
+# Copy updated service file
+sudo cp jupyter.service /etc/systemd/system/jupyter.service
+
+# Reload systemd
+sudo systemctl daemon-reload
+
+# Restart the service
+sudo systemctl restart jupyter
+
+# Verify it's running
+sudo systemctl status jupyter
+
+# Check that the right Python is being used
+ps aux | grep jupyter

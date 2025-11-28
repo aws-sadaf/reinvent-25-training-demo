@@ -1,0 +1,19 @@
+[Unit]
+Description=Jupyter Notebook Server
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu
+Environment="VIRTUAL_ENV=/opt/aws_neuronx_venv_pytorch_2_8"
+Environment="PATH=/opt/aws_neuronx_venv_pytorch_2_8/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+ExecStart=/bin/bash -c 'source /opt/aws_neuronx_venv_pytorch_2_8/bin/activate && exec jupyter notebook'
+Restart=always
+RestartSec=10
+StandardOutput=append:/home/ubuntu/jupyter.log
+StandardError=append:/home/ubuntu/jupyter.log
+
+[Install]
+WantedBy=multi-user.target
