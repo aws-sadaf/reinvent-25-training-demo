@@ -6,14 +6,14 @@ After=network.target
 Type=simple
 User=ubuntu
 Group=ubuntu
-WorkingDirectory=/home/ubuntu
-Environment="VIRTUAL_ENV=/opt/aws_neuronx_venv_pytorch_2_8"
-Environment="PATH=/opt/aws_neuronx_venv_pytorch_2_8/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-ExecStart=/bin/bash -c 'source /opt/aws_neuronx_venv_pytorch_2_8/bin/activate && exec jupyter notebook'
+WorkingDirectory=/home/ubuntu/reinvent2025
+Environment="VIRTUAL_ENV=/home/ubuntu/aws_native_pytorch_venv"
+Environment="PATH=/home/ubuntu/aws_native_pytorch_venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+ExecStart=/bin/bash -c 'source /home/ubuntu/aws_native_pytorch_venv/bin/activate && exec jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --NotebookApp.token="" --NotebookApp.password=""'
 Restart=always
 RestartSec=10
-StandardOutput=append:/home/ubuntu/jupyter.log
-StandardError=append:/home/ubuntu/jupyter.log
+StandardOutput=append:/home/ubuntu/reinvent2025_setup/jupyter.log
+StandardError=append:/home/ubuntu/reinvent2025_setup/jupyter.log
 
 [Install]
 WantedBy=multi-user.target
